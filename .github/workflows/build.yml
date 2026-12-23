@@ -5,8 +5,10 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Unpack the project
         run: unzip -q "*.zip"
@@ -15,7 +17,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Build
         working-directory: moniko-client
@@ -26,3 +28,4 @@ jobs:
         with:
           name: moniko-client-jar
           path: moniko-client/build/libs/*.jar
+          if-no-files-found: error
